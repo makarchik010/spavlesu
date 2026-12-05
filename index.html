@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Спа в Лесу — аренда домиков с сауной и сибирским чаном в Ижевске</title>
+  <meta name="description" content="Уютные домики в лесу с сауной, горячим сибирским чаном и SPA-программами в Ижевске (д. Сепыч, ул. Ореховая, 61). Отдых вдвоём и компанией до 6 человек." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            cream: '#F7F5F0',
+            sand: '#EFECE4',
+            forest: '#1E4D3B',
+            forestHover: '#15382B',
+            bark: '#23201D',
+            muted: '#666059',
+            gold: '#B8894A',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-bark antialiased selection:bg-forest selection:text-white">
+
+  <!-- Шапка -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-forest">Спа в Лесу</div>
+        <div class="text-[11px] text-muted">Ижевск, д. Сепыч • ул. Ореховая, 61</div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+79630635000" class="hidden sm:flex flex-col text-right">
+          <span class="text-sm font-semibold text-bark hover:text-forest transition">+7 (963) 063-50-00</span>
+          <span class="text-[11px] text-muted">Бронирование 24/7</span>
+        </a>
+        <button onclick="openModal('Уточнить свободные даты')" class="bg-forest hover:bg-forestHover text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition shadow-sm">
+          Забронировать
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="pt-8 pb-12 sm:pt-14 sm:pb-16 px-4">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-1.5 rounded-full text-xs font-medium text-bark">
+          <span class="w-2 h-2 rounded-full bg-forest"></span>
+          <span>Хвойный лес • До 6 гостей • Круглосуточно</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] font-semibold text-bark">
+          Домики в лесу с сауной и горячим сибирским чаном в Ижевске
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+          Перезагрузка на природе без долгих сборов: жаркая сауна, парение под открытым небом в сибирском чане, SPA-программы и тишина хвойного леса для двоих или компании до 6 человек.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button onclick="openModal('Бронь домика / проверка дат')" class="bg-forest hover:bg-forestHover text-white font-medium px-6 py-3.5 rounded-xl transition text-center shadow-sm">
+            Проверить свободные даты
+          </button>
+          <a href="#catalog" class="bg-white hover:bg-stone-50 text-bark border border-stone-200 font-medium px-6 py-3.5 rounded-xl transition text-center">
+            Домики и цены
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-stone-200/80 text-xs sm:text-sm">
+          <div>
+            <div class="font-semibold text-bark">от 8 000 ₽</div>
+            <div class="text-muted">Аренда домика с баней</div>
+          </div>
+          <div>
+            <div class="font-semibold text-bark">Сибирский чан</div>
+            <div class="text-muted">Горячее парение на свежем воздухе</div>
+          </div>
+          <div>
+            <div class="font-semibold text-bark">SPA и массаж</div>
+            <div class="text-muted">Программы для двоих и сертификаты</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточка быстрой проверки дат -->
+      <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-2xl border border-stone-200/90 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-forest mb-1">Быстрая бронь</div>
+        <h2 class="font-serif text-xl font-semibold mb-1.5">Узнайте, свободен ли домик</h2>
+        <p class="text-xs sm:text-sm text-muted mb-5">Оставьте дату и формат отдыха — администратор ответит в течение 10 минут и закрепит бронь.</p>
+
+        <form onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Что интересует?</label>
+            <select name="format" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest">
+              <option value="Дом с чаном и сауной (от 10 000 ₽)">Дом с чаном и сауной (от 10 000 ₽)</option>
+              <option value="Дом с баней (от 8 000 ₽)">Дом с баней (от 8 000 ₽)</option>
+              <option value="Дом-сауна (от 12 000 ₽)">Дом-сауна (от 12 000 ₽)</option>
+              <option value="SPA-программа для двоих (8 000 ₽)">SPA-программа для двоих (8 000 ₽)</option>
+              <option value="Подарочный сертификат">Подарочный сертификат (от 5 000 ₽)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Желаемая дата</label>
+              <input type="date" name="date" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Гостей</label>
+              <select name="guests" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+                <option value="2 гостя">2 гостя</option>
+                <option value="3–4 гостя">3–4 гостя</option>
+                <option value="5–6 гостей">5–6 гостей</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Телефон или Telegram / ВК</label>
+            <input type="text" name="contact" required placeholder="+7 (___) ___-__-__ или @ник" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <button type="submit" class="w-full bg-forest hover:bg-forestHover text-white font-medium py-3 rounded-xl transition">
+            Уточнить свободное время
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Варианты отдыха и прозрачные цены -->
+  <section id="catalog" class="py-12 sm:py-16 px-4 bg-white border-y border-stone-200/80">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-bark">Домики, чан и SPA-программы</h2>
+          <p class="text-sm text-muted mt-1">Актуальный прайс на будни (Вс–Чт) и выходные (Пт–Сб)</p>
+        </div>
+        <span class="text-xs font-medium bg-sand text-bark px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          д. Сепыч, ул. Ореховая, 61
+        </span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Карточка 1 -->
+        <div class="p-6 rounded-2xl border border-stone-200 bg-cream/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-forest">Хит бронирований</span>
+              <span class="text-base font-bold text-bark">от 10 000 ₽</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-bark mb-2">Дом с сибирским чаном и сауной</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">
+              Уютный современный домик в лесу для романтического отдыха или тёплой встречи компанией до 6 человек. Включает жаркую сауну и горячий сибирский чан на улице.
+            </p>
+            <div class="text-xs text-bark bg-white p-3 rounded-xl border border-stone-200/80 space-y-1">
+              <div class="flex justify-between"><span>Воскресенье – Четверг:</span><span class="font-semibold">от 10 000 ₽ / сутки</span></div>
+              <div class="flex justify-between"><span>Пятница – Суббота:</span><span class="font-semibold">от 12 000 ₽ / сутки</span></div>
+            </div>
+          </div>
+          <button onclick="openModal('Бронь: Дом с чаном и сауной')" class="mt-5 w-full bg-forest hover:bg-forestHover text-white text-sm font-medium py-2.5 rounded-xl transition">
+            Забронировать этот домик
+          </button>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="p-6 rounded-2xl border border-stone-200 bg-cream/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-forest">Базовый тариф</span>
+              <span class="text-base font-bold text-bark">от 8 000 ₽</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-bark mb-2">Дом с баней / Дом-сауна</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">
+              Комфортный загородный дом с собственной парной, зоной отдыха и спальными местами. При желании можно отдельно заказать растопку сибирского чана.
+            </p>
+            <div class="text-xs text-bark bg-white p-3 rounded-xl border border-stone-200/80 space-y-1">
+              <div class="flex justify-between"><span>Дом с баней:</span><span class="font-semibold">от 8 000 ₽ / сутки</span></div>
+              <div class="flex justify-between"><span>Дом-сауна (Вс–Чт / Пт–Сб):</span><span class="font-semibold">12 000 ₽ / 15 000 ₽</span></div>
+            </div>
+          </div>
+          <button onclick="openModal('Бронь: Дом с баней / Дом-сауна')" class="mt-5 w-full bg-white hover:bg-stone-100 text-bark border border-stone-300 text-sm font-medium py-2.5 rounded-xl transition">
+            Выбрать даты
+          </button>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="p-6 rounded-2xl border border-stone-200 bg-cream/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold">Для двоих</span>
+              <span class="text-base font-bold text-bark">8 000 ₽</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-bark mb-2">SPA-программа для двоих и массаж</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Глубокое расслабление без выезда за город: общий массаж тела (4 000 ₽), массаж спины (3 000 ₽) и комплексные SPA-ритуалы для пары.
+            </p>
+          </div>
+          <button onclick="openModal('Запись на SPA-программу / массаж')" class="mt-5 text-left text-sm font-semibold text-forest hover:underline">
+            Записаться на SPA-сеанс →
+          </button>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="p-6 rounded-2xl border border-stone-200 bg-cream/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold">Идея для подарка</span>
+              <span class="text-base font-bold text-bark">5 000 – 10 000 ₽</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-bark mb-2">Подарочные сертификаты и аренда чана</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Оформим красивый сертификат на отдых в лесу или SPA-программу. Отдельная аренда горячего сибирского чана — 5 000 ₽.
+            </p>
+          </div>
+          <button onclick="openModal('Оформить подарочный сертификат')" class="mt-5 text-left text-sm font-semibold text-forest hover:underline">
+            Заказать сертификат →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты и подвал -->
+  <footer class="bg-bark text-stone-300 py-10 px-4">
+    <div class="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="font-serif text-lg font-semibold text-white mb-2">Спа в Лесу</div>
+        <p class="text-stone-400 text-xs leading-relaxed">Эко-отель и аренда уютных домиков с сауной и сибирским чаном в Ижевске.</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-white font-medium">Как добраться</div>
+        <p class="text-stone-400">г. Ижевск, д. Сепыч, ул. Ореховая, 61 / 63</p>
+        <p class="text-stone-400">Режим работы: круглосуточно</p>
+      </div>
+      <div class="space-y-2">
+        <div class="text-white font-medium">Бронирование</div>
+        <a href="tel:+79630635000" class="block text-base font-semibold text-white hover:text-emerald-300 transition">+7 (963) 063-50-00</a>
+        <div class="flex gap-4 text-xs pt-1">
+          <a href="https://vk.com/spavlesu" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-white transition">ВКонтакте →</a>
+          <a href="https://yandex.ru/maps/?text=Ижевск, д. Сепыч, Ореховая улица, 61" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-white transition">Яндекс.Карты →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Фирменная подпись студии -->
+    <div class="max-w-5xl mx-auto mt-8 pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <div>© 2026 «Спа в Лесу», Ижевск. Демо-прототип.</div>
+      <a href="https://skovtech.ru" target="_blank" rel="noopener noreferrer" class="tracking-widest uppercase font-medium text-stone-400 hover:text-white transition">
+        ENGINEERED BY <span class="text-emerald-400">SKOV TECHNOLOGIES</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Модальное окно бронирования -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-xl">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-muted hover:text-bark text-2xl leading-none">&times;</button>
+      <div class="text-xs font-semibold text-forest uppercase tracking-wider mb-1">Бронирование</div>
+      <h3 id="modalTitle" class="font-serif text-xl font-semibold text-bark mb-2">Уточнить свободные даты</h3>
+      <p class="text-xs text-muted mb-4">Оставьте контакт — администратор свяжется с вами и подскажет свободные окна.</p>
+
+      <form onsubmit="handleFormSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Желаемая дата</label>
+          <input type="date" name="date" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Телефон или ник в Telegram / ВК</label>
+          <input type="text" name="contact" required placeholder="+7 (___) ___-__-__" class="w-full bg-cream/70 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+        </div>
+        <button type="submit" class="w-full bg-forest hover:bg-forestHover text-white font-medium py-3 rounded-xl transition">
+          Отправить запрос
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-bark text-white text-sm px-4 py-3 rounded-xl shadow-lg">
+    Запрос отправлен! Администратор свяжется с вами в ближайшее время.
+  </div>
+
+  <script>
+    const modal = document.getElementById('bookingModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const toast = document.getElementById('toast');
+
+    function openModal(title) {
+      modalTitle.textContent = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal();
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+  </script>
+</body>
+</html>

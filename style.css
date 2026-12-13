@@ -375,3 +375,23 @@ body {
     max-width: 240px;
   }
 }
+/* Прижимаем футер к низу экрана */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.site-footer {
+  margin-top: auto;
+}
+
+/* Чтобы не сжались блоки в админке из-за flex на body */
+.admin-box,
+.login-card {
+  width: 100%;
+}
